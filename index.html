@@ -627,6 +627,8 @@ em.f sobe-palavra{clip-path:none}
 .ficha #f-abre{width:100%;box-sizing:border-box;min-height:62px;padding:0 20px;background:var(--terracota);color:var(--branco);font-size:18px}
 .ficha #f-abre svg{width:24px;height:24px}
 .ficha .aviso{margin:14px 0 0;font-size:15px;line-height:1.45;color:#d5c9b8}.ficha .aviso:empty{display:none}
+.ficha .recado{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.plano .chegou{margin-bottom:16px;font-size:18px;font-weight:500}.plano .chegou:empty{display:none}.plano .falhou{color:#f6b59d}
 .plano{margin-top:22px;padding-top:20px;border-top:1px solid var(--fio)}.plano p{margin:0;font-size:16px;line-height:1.45}.plano b{white-space:nowrap;font-weight:600}
 .plano .copia{margin:14px 0 16px;padding:14px 16px;border-radius:var(--rs);background:#141516;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .insta{gap:10px;margin-top:22px;color:var(--areia)}.insta svg{width:21px;height:21px;flex:none}
@@ -840,9 +842,10 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
         <div class="opcoes"><label><input type="radio" name="travou" id="f-t1" value="Chega pouco cliente"><span>Chega pouco cliente</span></label><label><input type="radio" name="travou" id="f-t2" value="Chega cliente e não compra"><span>Chega cliente e não compra</span></label><label><input type="radio" name="travou" id="f-t3" value="Vende e o dinheiro não sobra"><span>Vende e o dinheiro não sobra</span></label><label><input type="radio" name="travou" id="f-t4" value=""><span>Outra coisa</span></label></div>
         <div id="caixa-outra" hidden><label class="menor" for="f-outra">Me conta em uma frase</label><input id="f-outra" name="outra" type="text" enterkeyhint="done" maxlength="240" aria-describedby="e-travou"></div>
         <p class="falta" id="e-travou"></p></fieldset>
-      <a class="bt" id="f-abre" href="https://wa.me/5561991757741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.17.04-.31-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.800 2.800 0 0 0-.87 2.080c0 1.230.89 2.410 1.020 2.580.12.16 1.760 2.680 4.260 3.760 1.580.68 2.200.74 2.990.62.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>Continuar no WhatsApp</a>
-      <p class="aviso">A mensagem abre pronta, e você só toca em enviar. Nada fica guardado aqui.</p>
-      <div class="plano" id="plano" hidden><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
+      <div class="recado" aria-hidden="true"><label>Deixe este campo vazio<input id="f-recado" name="recado" type="text" tabindex="-1" autocomplete="off"></label></div>
+      <a class="bt" id="f-abre" href="https://wa.me/5561991757741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.17.04-.31-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.800 2.800 0 0 0-.87 2.080c0 1.230.89 2.410 1.020 2.580.12.16 1.760 2.680 4.260 3.760 1.580.68 2.200.74 2.990.62.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>Enviar e abrir o WhatsApp</a>
+      <p class="aviso">Ao tocar, eu já recebo as suas respostas, e o WhatsApp abre com a mensagem pronta. Uso o seu telefone só para falar com você.</p>
+      <div class="plano" id="plano" hidden><p class="chegou" id="f-chegou" role="status"></p><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
     </form>
     <a class="lig insta" href="https://www.instagram.com/_marcosrobertop/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Me chama no Instagram</a>
     <footer class="pe"><span>Marcos Roberto</span><span>Brasília</span><span>Instagram @_marcosrobertop</span></footer>
@@ -1234,7 +1237,13 @@ fone.addEventListener("blur",()=>{const r=telefone();if(r.certo){fone.value=r.ce
 fone.addEventListener("input",()=>{if(!tentou)poe(fone,"e-fone","")});
 $("ficha").addEventListener("submit",e=>e.preventDefault());
 $("ficha").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||!/^(text|tel)$/.test(e.target.type))return;e.preventDefault();e.target===nome?fone.focus():e.target===fone?empresa.focus():e.target===empresa?(marcada()||opcoes[0]).focus():abre.click()});
-abre.addEventListener("click",e=>{tentou=true;const f=confere();if(f){e.preventDefault();f[0].focus();return}$("plano").hidden=false});
+abre.addEventListener("click",e=>{tentou=true;const f=confere();if(f){e.preventDefault();f[0].focus();return}$("plano").hidden=false;envia()});
+// grava o contato sem esperar resposta: o link abre o WhatsApp no mesmo toque, e o envio continua com a página em segundo plano
+let enviado="",vez=0;
+const envia=()=>{const r=telefone().certo,so=r.replace(/\D/g,""),dados={nome:limpo(nome),telefone:r[0]==="+"?"+"+so:"+55"+so,empresa:limpo(empresa),travou:travou(),pagina:location.origin+"/#conversa",recado:$("f-recado").value},chave=JSON.stringify(dados);
+  if(chave===enviado)return;enviado=chave;const n=++vez,diz=(x,mal)=>{if(n!==vez)return;$("f-chegou").textContent=x;$("f-chegou").classList.toggle("falhou",!!mal)};
+  diz("Enviando as suas respostas.");
+  fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:chave,keepalive:true}).then(x=>{if(!x.ok)throw 0;diz(`Recebi, ${dados.nome.split(" ")[0]}. Já tenho as suas respostas e o seu telefone, ${r}.`)}).catch(()=>{if(n===vez)enviado="";diz("Não consegui receber por aqui. Mande a mensagem no WhatsApp, para ela chegar em mim.",true)})};
 $("f-copia").onclick=()=>{const diz=x=>$("f-copiou").textContent=x,naoDeu=()=>{getSelection().selectAllChildren($("f-texto"));diz("Não consegui copiar. O texto está selecionado, é só copiar.")};
   try{navigator.clipboard.writeText(texto()).then(()=>diz("Mensagem copiada."),naoDeu)}catch(e){naoDeu()}};
 // se o site for atualizado com a página aberta, o que a pessoa escreveu continua lá
