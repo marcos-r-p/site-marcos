@@ -686,6 +686,14 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 .artcorpo .passos li{border-radius:var(--rs)}.artcorpo .passos li::before,.artcorpo .passos b{font-weight:500}
 .artautor img{border:0;border-radius:var(--rs);rotate:0deg}
 
+/* capa de Artigos com a foto da poltrona */
+.comfoto{position:relative;padding:0 0 64px;overflow:hidden}
+.comfoto .fundo{position:relative;overflow:hidden;border-radius:var(--r) var(--r) 0 0}
+.comfoto .fundo img{display:block;width:100%;height:auto}
+.comfoto .fundo::after{content:"";position:absolute;inset:0 0 -2px;background:linear-gradient(#171819cc 0,#17181900 22%,#17181900 60%,#171819 97%)}
+.comfoto .in{padding:0 var(--g)}
+.comfoto .lig{position:absolute;top:18px;left:var(--g)}
+.comfoto.lista h1{position:relative;margin-top:-74px}
 /*D*/@media(min-width:820px){
 :root{--r:48px;--rm:30px}
 .retrato .placa{left:22px;bottom:22px;font-size:clamp(19px,1.7vw,25px);border-radius:22px;padding:14px 22px 15px}
@@ -709,6 +717,12 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 .saida{padding:56px 60px 60px}
 .artcapa{padding-bottom:90px}
 .artcorpo blockquote{margin-inline:-40px;padding:52px 48px}
+.comfoto{display:flex;align-items:center;min-height:min(86svh,720px);padding:0}
+.comfoto .fundo{position:absolute;inset:22px 22px 22px auto;width:56%;border-radius:40px}
+.comfoto .fundo img{height:100%;object-fit:cover;object-position:50% 40%}
+.comfoto .fundo::after{inset:0 0 -2px -2px;background:linear-gradient(90deg,#171819 0,#17181999 16%,#17181900 42%),linear-gradient(#17181900 80%,#171819 100%)}
+.comfoto .in{position:relative;width:min(1180px,100% - 2*var(--g));margin:0 auto;padding:80px 0}
+.comfoto .lig{position:static}.comfoto.lista h1{margin-top:18px;font-size:clamp(60px,9.4vw,124px)}.comfoto .intro{max-width:21em}
 }/*fD*/
 </style>
 </head>
@@ -1038,7 +1052,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 </main>
 
 <main class="vista" id="pagina-artigos" hidden>
-<section class="artcapa lista esc" id="artigos"><div class="in"><a class="lig" href="#topo">Voltar ao início</a>
+<section class="artcapa lista comfoto esc" id="artigos"><div class="fundo"><picture><source media="(min-width:820px)" srcset="img/rosa-larga-m.webp 800w, img/rosa-larga-g.webp 1200w" sizes="56vw"><img src="img/capa-artigos-m.webp" alt="Marcos Roberto sentado em uma poltrona rosa, de camisa marrom e óculos" width="900" height="960"></picture></div><div class="in"><a class="lig" href="#topo">Voltar ao início</a>
 <h1 tabindex="-1">Artigos</h1><p class="intro">Gestão e receita para quem já vende e quer que o dinheiro sobre. Cada texto parte de uma coisa que eu vivi.</p></div></section>
 <section class="artgrade tinta" aria-label="Lista de artigos"><div class="in">
 <a class="artitem destaque" href="#artigo-telefone">
