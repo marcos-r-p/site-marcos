@@ -1,7 +1,7 @@
 // Recebe o formulário da conversa e repassa ao Colmeia, em duas etapas:
 //   1) contato: cria o lead na hora e devolve um passe para a segunda etapa
 //   2) respostas: completa o mesmo card quando há chave da API; sem ela, ou se falhar, cria outro card do mesmo contato
-// Os endereços e as chaves ficam só no ambiente da Vercel. Nunca escreve no log o que a pessoa preencheu.
+// COLMEIA_ENTRADA (endereço) e COLMEIA_API (chave, opcional) ficam só no ambiente da Vercel. Nunca escreve no log o que a pessoa preencheu.
 const { createHmac, timingSafeEqual } = require("crypto");
 const LIMITE = { nome: 80, telefone: 24, email: 120, pagina: 200, passe: 160 };
 const RESPOSTAS = { travou: ["Onde travou", 240], empresa: ["Empresa e o que vende", 140], tentou: ["O que já tentou", 240], decide: ["Quem decide", 60] };
