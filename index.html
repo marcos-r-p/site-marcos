@@ -707,6 +707,11 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 .comfoto .in{padding:0 var(--g)}
 .comfoto .lig{position:absolute;top:18px;left:var(--g)}
 .comfoto.lista h1{position:relative;margin-top:-74px}
+/* capa do artigo com foto grande */
+.artigo.comfoto .lig{position:static;margin:8px 0 8px var(--g)}
+.artigo.comfoto .fundo::after{background:linear-gradient(#17181900 80%,#171819 98%)}
+.artigo.comfoto .tema{position:relative;margin-top:-22px}
+.artitem .loja img{aspect-ratio:1935/1970;object-position:50% 50%}
 /*D*/@media(min-width:820px){
 :root{--r:48px;--rm:30px}
 .retrato .placa{left:22px;bottom:22px;font-size:clamp(19px,1.7vw,25px);border-radius:22px;padding:14px 22px 15px}
@@ -736,6 +741,13 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 .comfoto .fundo::after{inset:0 0 -2px -2px;background:linear-gradient(90deg,#171819 0,#17181999 16%,#17181900 42%),linear-gradient(#17181900 80%,#171819 100%)}
 .comfoto .in{position:relative;width:min(1180px,100% - 2*var(--g));margin:0 auto;padding:80px 0}
 .comfoto .lig{position:static}.comfoto.lista h1{margin-top:18px;font-size:clamp(60px,9.4vw,124px)}.comfoto .intro{max-width:21em}
+.artigo.comfoto .lig{position:absolute;z-index:2;margin:0;top:34px;left:max(var(--g),calc(50vw - 590px))}
+.artigo.comfoto{min-height:min(94svh,800px)}
+.artigo.comfoto .fundo{width:auto;max-width:56%;aspect-ratio:1935/1970}
+.artigo.comfoto .fundo img{object-position:50% 40%}
+.artigo.comfoto .fundo::after{content:none}
+.artigo.comfoto .tema{margin-top:0}
+.artigo.comfoto h1{max-width:min(520px,38vw);font-size:clamp(38px,4.7vw,66px)}
 }/*fD*/
 </style>
 </head>
@@ -1084,22 +1096,21 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
 <h1 tabindex="-1">Artigos</h1><p class="intro">Gestão e receita para quem já vende e quer que o dinheiro sobre. Cada texto parte de uma coisa que eu vivi.</p></div></section>
 <section class="artgrade tinta" aria-label="Lista de artigos"><div class="in">
 <a class="artitem destaque" href="#artigo-telefone">
-<figure class="artfoto"><img src="img/ligando.jpg" srcset="img/ligando-g.webp 968w" sizes="(min-width:820px) 760px, 94vw" alt="O time da CVP numa sala, no telefone, em junho de 2019" width="900" height="825"></figure>
+<figure class="artfoto loja"><img src="img/loja-m.jpg" srcset="img/loja-d-p.webp 800w, img/loja-d-g.webp 1600w" sizes="(min-width:820px) 580px, 94vw" alt="Selfie do Marcos em frente à CVP, em junho de 2019. Atrás, a placa: Não compre carro hoje, estamos fechados preparando o Dia D" width="1200" height="1222"></figure>
 <div><span class="tema">Receita</span><h2>Antes de gastar mais em anúncio, pega o telefone</h2><p>Dá para vender mais sem aumentar a verba?</p><p class="selo">3 min de leitura</p><span class="lig">Ler o artigo</span></div></a>
 </div></section>
 </main>
 <main class="vista" id="pagina-artigo-telefone" hidden>
-<article><section class="artcapa artigo esc" id="artigo-telefone"><div class="in"><a class="lig" href="#artigos">Todos os artigos</a>
-<div class="par"><div><span class="tema">Receita</span><h1 tabindex="-1">Antes de gastar mais em anúncio, pega o <em class="k">telefone</em></h1><p class="por">Por <b>Marcos Roberto Pereira</b><br>3 min de leitura</p></div>
-<figure class="artfoto"><img src="img/ligando.jpg" srcset="img/ligando-g.webp 968w" sizes="(min-width:820px) 760px, 94vw" alt="O time da CVP numa sala, no telefone, em junho de 2019" width="900" height="825"><figcaption>A loja fechada. O time no telefone.</figcaption></figure></div></div></section>
+<article><section class="artcapa artigo comfoto esc" id="artigo-telefone"><a class="lig" href="#artigos">Todos os artigos</a><div class="fundo"><picture><source media="(min-width:820px)" srcset="img/loja-d-p.webp 800w, img/loja-d-g.webp 1600w" sizes="56vw"><img src="img/loja-m.jpg" srcset="img/loja-m-p.webp 800w, img/loja-m-g.webp 1600w" sizes="100vw" alt="Selfie do Marcos em frente à CVP, em junho de 2019. Atrás, a placa: Não compre carro hoje, estamos fechados preparando o Dia D" width="1200" height="1395"></picture></div><div class="in">
+<span class="tema">Receita</span><h1 tabindex="-1">Antes de gastar mais em anúncio, pega o <em class="k">telefone</em></h1><p class="por">Por <b>Marcos Roberto Pereira</b><br>3 min de leitura</p></div></section>
 <section class="artcorpo tinta"><div class="txt">
 <div class="curta"><b>A resposta curta</b><p>Dá para vender mais sem aumentar a verba de anúncio. Comece pelos contatos que você já tem, com dia marcado e um responsável por cada nome. Em junho de 2019, eu fechei a loja e pus o time para ligar. No sábado, a gente vendeu 15 carros. O mês inteiro fechou em 37.</p></div>
 
 <p>Junho de 2019, minha primeira semana de volta à CVP, a concessionária da minha família. A empresa vinha de anos de prejuízo. A montadora ameaçava tirar a concessão.</p>
 <p>Eu precisava vender carro. Então fechei a loja.</p>
 <p>A placa na fachada dizia: “Não compre carro hoje. Estamos fechados preparando o Dia D.”</p>
-<figure><img src="img/assumi.jpg" srcset="img/assumi-m.webp 800w, img/assumi-g.webp 1400w" sizes="(min-width:820px) 760px, 94vw" width="800" height="752" loading="lazy" alt="Selfie do Marcos em frente à CVP, em junho de 2019"><figcaption>Eu na frente da loja, em junho de 2019.</figcaption></figure>
 <p>Sim, uma concessionária que precisava vender pedindo para ninguém comprar. Lá dentro, estava todo mundo numa sala, no telefone.</p>
+<figure><img src="img/ligando.jpg" srcset="img/ligando-g.webp 968w" sizes="(min-width:820px) 760px, 94vw" alt="O time da CVP numa sala, no telefone, em junho de 2019" width="900" height="825" loading="lazy"><figcaption>Dentro da loja, o time no telefone.</figcaption></figure>
 <p>O quadro branco tinha dois times, um de cada lado. Cada agendamento virava um risquinho. No fim, deu empate: 103 de um lado, 103 do outro. Eram 206 agendamentos para um sábado só.</p>
 <figure><img src="img/quadro.jpg" srcset="img/quadro-m.webp 800w, img/quadro-g.webp 1371w" sizes="(min-width:820px) 760px, 94vw" width="800" height="600" loading="lazy" alt="Quadro branco com a contagem de agendamentos por vendedor, 103 de cada lado"><figcaption>Cada risco é um agendamento.</figcaption></figure>
 <div class="nums"><div><b>206</b>agendamentos para o sábado</div><div><b>15</b>carros vendidos no sábado</div><div><b>37</b>carros no mês inteiro</div></div>
