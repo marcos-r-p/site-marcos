@@ -652,6 +652,38 @@ em.f sobe-palavra{clip-path:none}
 @media(max-width:819px){body:has(#ficha input:not([type=radio]):focus) #nav{visibility:hidden}} /* com o teclado aberto, o menu não cobre o campo */
 footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5c9b8}
 
+/* formulário: o contato fica escuro; as perguntas, que abrem depois do envio, vêm num cartão claro */
+.ficha{transition:background-color .35s ease}
+.ficha .agora{margin:4px 0 0;font:600 24px/1.15 var(--t);letter-spacing:-.015em}.agora[hidden]{display:none}
+.clara .etapa{animation:surge .4s ease both}@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.ficha{transition:none}.clara .etapa{animation:none}}
+.ficha.clara{--letra:var(--carvao);--fraca:#5a4a39;--linha:#17181952;border-color:transparent;background:var(--areia);color:var(--letra)}
+.ficha.clara label,.ficha.clara legend,.ficha.clara .recebi,.ficha.clara .sub{color:var(--letra)}
+.ficha.clara label small,.ficha.clara .aviso,.ficha.clara .dica,.ficha.clara .andar{color:var(--fraca)}
+.ficha.clara input:not([type=radio]){border-color:var(--linha);background:#fffaf2;color:var(--letra)}
+.ficha.clara input:not([type=radio]):focus{outline-color:var(--terracota)}
+.ficha.clara input::placeholder{color:#7d6d5b}
+.ficha.clara [aria-invalid=true]{border-color:#96300f!important}
+.ficha.clara .falta,.ficha.clara .plano .falhou{color:#8a2b0d}
+.ficha.clara .valida svg{stroke:#55683f}
+.ficha.clara .opcoes button{border-color:var(--linha);background:#fffaf2;color:var(--letra)}
+.ficha.clara .opcoes button[aria-pressed=true]{background:var(--carvao);border-color:var(--carvao);color:var(--branco)}
+.ficha.clara .opcoes button:focus-visible{outline-color:var(--terracota)}
+.ficha.clara .varias button::after{border-color:#17181980}
+.ficha.clara .varias button[aria-pressed=true]::after{border-color:var(--areia);background-color:var(--areia);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171819' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+.ficha.clara .varias button[aria-disabled=true]{background:none;color:#75675a;border-color:#17181926}.ficha.clara .varias button[aria-disabled=true]::after{border-color:#17181933}
+.ficha.clara .lig,.ficha.clara button.lig,.ficha.clara #f-direto:not([hidden]){color:var(--letra)}
+.ficha.clara .bt{box-shadow:none}.ficha.clara .bt.vaza{border-color:#17181999;color:var(--letra);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ficha.clara .plano{border-top-color:#17181929}.ficha.clara .plano .copia{background:#fffaf2;color:var(--letra)}
+.ficha.clara .agora{color:var(--letra)}
+/* redes, no rodapé */
+footer.pe{align-items:center;gap:14px 24px}
+.pe .quem{display:flex;gap:24px}
+.redes{display:flex;gap:10px}
+.redes a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #e7d9c659;border-radius:99px;color:var(--branco);font:500 16px/1 var(--t);text-decoration:none;transition:background .2s,color .2s}
+.redes a:hover{background:var(--areia);color:var(--carvao)}.redes a:focus-visible{outline:2px solid var(--areia);outline-offset:3px}
+.redes svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* história */
 .historia{border-radius:0 0 var(--r) var(--r);padding-bottom:calc(var(--u)*110)}
 .data{padding:calc(var(--u)*9) calc(var(--u)*20) calc(var(--u)*10);border-radius:16px;font-weight:600;box-shadow:none}
@@ -876,6 +908,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
       </div>
       <div class="etapa" id="et-perguntas" hidden>
         <p class="recebi" id="f-recebi" role="status"></p>
+        <h3 class="agora" id="f-agora">Agora, sobre o seu negócio</h3>
         <p class="andar"><span id="f-passo"></span><button type="button" class="lig" id="f-volta">Voltar</button></p>
         <fieldset class="campo" data-q="precisa" data-max="2"><legend tabindex="-1">O que o seu negócio mais precisa agora?</legend><p class="dica" id="d-precisa">Marque até duas opções.</p><div class="opcoes varias" role="group" aria-describedby="d-precisa"><button type="button">Aumentar o faturamento</button><button type="button">Aumentar a rentabilidade</button><button type="button">Depender menos de mim na operação</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-precisa">Me conta em uma frase</label><input id="f-precisa" type="text" enterkeyhint="next" maxlength="200"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
         <fieldset class="campo" data-q="travou" data-max="2" hidden><legend tabindex="-1">No seu negócio, onde você travou?</legend><p class="dica" id="d-travou">Marque até duas opções.</p><div class="opcoes varias" role="group" aria-describedby="d-travou"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="200"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
@@ -891,7 +924,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
         <div class="plano" id="plano" hidden><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
       </div>
     </form>
-    <footer class="pe"><span>Marcos Roberto</span><span>Brasília</span><span>Instagram @_marcosrobertop</span></footer>
+    <footer class="pe"><p class="quem"><span>Marcos Roberto</span><span>Brasília</span></p><nav class="redes" aria-label="Redes sociais"><a href="https://www.instagram.com/_marcosrobertop/" target="_blank" rel="noopener me">Instagram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a><a href="https://www.linkedin.com/in/marcos-roberto-pereira-792b6111b/" target="_blank" rel="noopener me">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></nav></footer>
   </div>
 </section>
 
@@ -1297,8 +1330,8 @@ const texto=falhou=>{const r=resp,p=["Oi, Marcos! Vim pelo seu site."],n=maior(l
 const links=()=>{const h=m=>`https://wa.me/${FICHA}?text=${encodeURIComponent(m)}`;["f-abre","f-pula"].forEach(i=>$(i).href=h(texto()));$("f-direto").href=h(texto(true));$("f-texto").textContent=texto();$("f-copiou").textContent=""};
 const manda=corpo=>fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),keepalive:true}).then(x=>x.json()).then(x=>{if(!x.ok)throw 0;return x});
 // troca de etapa sem a página pular: se o topo do cartão ficou para fora, traz de volta
-const mostra=(i,foco)=>{telas.forEach((t,j)=>t.hidden=j!==i);foco&&foco.focus({preventScroll:true});const y=$("ficha").getBoundingClientRect().top;if(y<16||y>innerHeight*.6)scrollBy({top:y-90,behavior:calmo.matches?"auto":"smooth"})};
-const pergunta=i=>{agora=i;perguntas.forEach((p,j)=>p.hidden=j!==i);$("f-passo").textContent=`Pergunta ${i+1} de ${perguntas.length}`;$("f-volta").textContent=i?"Voltar":"Corrigir contato";links();mostra(1,perguntas[i].querySelector("legend"))};
+const mostra=(i,foco)=>{telas.forEach((t,j)=>t.hidden=j!==i);$("ficha").classList.toggle("clara",i>0);foco&&foco.focus({preventScroll:true});const y=$("ficha").getBoundingClientRect().top;if(y<16||y>innerHeight*.6)scrollBy({top:y-90,behavior:calmo.matches?"auto":"smooth"})};
+const pergunta=i=>{agora=i;perguntas.forEach((p,j)=>p.hidden=j!==i);$("f-agora").hidden=i>0;$("f-passo").textContent=`Pergunta ${i+1} de ${perguntas.length}`;$("f-volta").textContent=i?"Voltar":"Corrigir contato";links();mostra(1,perguntas[i].querySelector("legend"))};
 // etapa 1: o lead entra no toque. Só passa para as perguntas depois de gravado
 const envia=()=>{tentou=true;const f=confere();if(f){f[0].focus();return}if(mandando)return;
   const r=telefone().certo,so=r.replace(/\D/g,""),c={nome:limpo(nome),telefone:r[0]==="+"?"+"+so:"+55"+so,email:limpo(email),pagina:location.origin+"/#conversa",recado:$("f-recado").value};
