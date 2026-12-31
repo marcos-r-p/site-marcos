@@ -1267,9 +1267,22 @@ const poe=(campo,erro,diz)=>{erro.textContent=diz;diz?campo.setAttribute("aria-i
 const erroEmail=()=>limpo(email)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpo(email))?"Confere o e-mail, ou deixa em branco.":"";
 const confere=()=>{const f=[[nome,$("e-nome"),limpo(nome)?"":"Falta o seu nome."],[fone,$("e-fone"),telefone().erro||""],[email,$("e-email"),erroEmail()]];f.forEach(x=>poe(...x));return f.find(x=>x[2])};
 let tentou=false,contato=null,passe="",enviadas="",mandando=false,agora=0;const resp={};
-const NOMES={travou:"Onde o negócio travou",empresa:"Empresa",tentou:"O que já tentei na empresa",decide:"Quem decide na empresa"};
-const texto=()=>["Oi, Marcos! Vim pelo seu site.","",`Nome: ${limpo(nome)}`,`Telefone: ${telefone().certo||limpo(fone)}`,...Object.keys(NOMES).filter(k=>resp[k]).map(k=>`${NOMES[k]}: ${resp[k]}`)].join("\n");
-const links=()=>{const h=`https://wa.me/${FICHA}?text=${encodeURIComponent(texto())}`;["f-abre","f-pula","f-direto"].forEach(i=>$(i).href=h);$("f-texto").textContent=texto();$("f-copiou").textContent=""};
+// mensagem do WhatsApp em frase corrida. A Vera lê este formato: mudou aqui, muda em mensagem-do-formulario.md e na leitura dela
+const HOJE={"Chega pouco cliente":"Hoje chega pouco cliente no meu negócio.","Chega cliente e não compra":"Hoje chega cliente no meu negócio, mas não compra.","Vende e o dinheiro não sobra":"Hoje o meu negócio vende, mas o dinheiro não sobra."};
+const JA={"Investi mais em anúncio":"Já investi mais em anúncio","Troquei gente do time":"Já troquei gente do time","Comprei um sistema":"Já comprei um sistema","Ainda não tentei nada":"Ainda não tentei nada para resolver"};
+const QUEM={"Eu decido":"quem decide sou eu","Decido com sócio ou família":"eu decido com sócio ou família","Outra pessoa decide":"quem decide é outra pessoa"};
+const ponto=x=>{x=x.replace(/[\s.,;:]+$/,"");return /[!?…]$/.test(x)?x:x+"."},menor=x=>x.slice(0,1).toLowerCase()+x.slice(1),maior=x=>x.slice(0,1).toUpperCase()+x.slice(1);
+const UMA=/^(loja|padaria|consultoria|clínica|oficina|academia|farmácia|escola|agência|imobiliária|construtora|concessionária|fábrica|indústria|distribuidora|confecção|pizzaria|hamburgueria|barbearia|transportadora|lanchonete|cafeteria|revenda|papelaria|ótica|startup|empresa|franquia|rede|assessoria|corretora)(?!\p{L})/iu,UM=/^(restaurante|mercado|supermercado|salão|escritório|estúdio|hotel|bar|café|laboratório|consultório|pet ?shop|e-?commerce|comércio|ateliê|atacado|posto)(?!\p{L})/iu;
+// quem respondeu com uma frase inteira ("Vendo móveis") fica com a própria frase; o resto vira "Minha empresa é ..."
+const daEmpresa=e=>/^(eu|nós|a gente|minha|meu|nossa|nosso|sou|somos|tenho|temos|trabalho|trabalhamos|vendo|vendemos|faço|fazemos|presto|prestamos|atuo|atuamos|ofereço|oferecemos|a empresa)(?!\p{L})/iu.test(e)?ponto(maior(e)):ponto("Minha empresa é "+(/^é\s/i.test(e)?e.slice(2):/^(uma?|a|o)\s/i.test(e)?menor(e):/\p{Lu}/u.test(e.slice(1))?e:UMA.test(e)?"uma "+menor(e):UM.test(e)?"um "+menor(e):e));
+const texto=falhou=>{const r=resp,p=["Oi, Marcos! Vim pelo seu site."],n=maior(limpo(nome).replace(/[\s.,;]+$/,""));
+  p.push(`Meu nome é ${n}${Object.keys(r).length?"":" e quero falar com você"}.`);
+  if(falhou)p.push(`O formulário não enviou o meu contato, então segue o meu telefone: ${telefone().certo||limpo(fone)}.`);
+  if(r.empresa)p.push(daEmpresa(r.empresa));
+  if(r.travou)p.push(HOJE[r.travou]||ponto("O meu negócio travou nisto: "+r.travou));
+  if(r.tentou){const j=JA[r.tentou];p.push(j?j+(r.decide?", e "+QUEM[r.decide]:"")+".":ponto("Para resolver, já tentei isto: "+r.tentou));if(!j&&r.decide)p.push(maior(QUEM[r.decide])+".")}
+  return p.join(" ")};
+const links=()=>{const h=m=>`https://wa.me/${FICHA}?text=${encodeURIComponent(m)}`;["f-abre","f-pula"].forEach(i=>$(i).href=h(texto()));$("f-direto").href=h(texto(true));$("f-texto").textContent=texto();$("f-copiou").textContent=""};
 const manda=corpo=>fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),keepalive:true}).then(x=>x.json()).then(x=>{if(!x.ok)throw 0;return x});
 // troca de etapa sem a página pular: se o topo do cartão ficou para fora, traz de volta
 const mostra=(i,foco)=>{telas.forEach((t,j)=>t.hidden=j!==i);foco&&foco.focus({preventScroll:true});const y=$("ficha").getBoundingClientRect().top;if(y<16||y>innerHeight*.6)scrollBy({top:y-90,behavior:calmo.matches?"auto":"smooth"})};
