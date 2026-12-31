@@ -844,7 +844,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
   <div class="fundo"><picture><source media="(min-width:820px)" srcset="img/fim-tijolo-d.webp"><img src="img/fim-tijolo-m.jpg" alt="Marcos Roberto de blazer, encostado em um corrimão, com parede de tijolos ao fundo" loading="lazy" width="960" height="1440" style="--x:50%;--foco:20%"></picture></div>
   <div class="sobre">
     <p class="rotulo">Conversa</p><h2 tabindex="-1">Bora<br><em class="f">construir?</em></h2>
-    <p class="chama">Me conta onde travou pra você.</p>
+    <p class="chama">Me conta onde o seu negócio travou.</p>
     <form class="ficha" id="ficha" novalidate>
       <div class="etapa" id="et-contato">
         <div class="campo"><label for="f-nome">Como você se chama?</label><input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="e-nome"><p class="falta" id="e-nome"></p></div>
@@ -852,17 +852,17 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
         <div class="campo"><label for="f-email">Qual é o seu e-mail? <small>Opcional</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="120" aria-describedby="e-email"><p class="falta" id="e-email"></p></div>
         <div class="recado" aria-hidden="true"><label>Deixe este campo vazio<input id="f-recado" name="recado" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button class="bt" id="f-quero" type="submit">Quero falar com o Marcos</button>
-        <p class="aviso" id="f-aviso">Ao tocar, eu já recebo o seu contato. Uso só para falar com você. Depois vêm quatro perguntas rápidas.</p>
+        <p class="aviso" id="f-aviso">Ao tocar, eu já recebo o seu contato. Uso só para falar com você. Depois vêm quatro perguntas rápidas sobre o seu negócio.</p>
         <p class="falta" id="f-falhou" role="alert"></p>
         <a class="lig" id="f-direto" href="https://wa.me/5561991757741" target="_blank" rel="noopener" hidden>Falar pelo WhatsApp</a>
       </div>
       <div class="etapa" id="et-perguntas" hidden>
         <p class="recebi" id="f-recebi" role="status"></p>
         <p class="andar"><span id="f-passo"></span><button type="button" class="lig" id="f-volta">Voltar</button></p>
-        <fieldset class="campo" data-q="travou"><legend tabindex="-1">Onde você travou?</legend><div class="opcoes"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="travou"><legend tabindex="-1">No seu negócio, onde você travou?</legend><div class="opcoes"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
         <fieldset class="campo" data-q="empresa" hidden><legend tabindex="-1" id="l-empresa">Qual é a sua empresa e o que ela vende?</legend><div class="escreve"><input id="f-empresa" type="text" autocomplete="organization" aria-labelledby="l-empresa" enterkeyhint="next" maxlength="140"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
-        <fieldset class="campo" data-q="tentou" hidden><legend tabindex="-1">O que você já tentou para resolver?</legend><div class="opcoes"><button type="button">Investi mais em anúncio</button><button type="button">Troquei gente do time</button><button type="button">Comprei um sistema</button><button type="button" data-outra>Outra coisa</button><button type="button">Ainda não tentei nada</button></div><div class="escreve" hidden><label class="menor" for="f-tentou">Me conta em uma frase</label><input id="f-tentou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
-        <fieldset class="campo" data-q="decide" hidden><legend tabindex="-1">Quem decide na empresa?</legend><div class="opcoes"><button type="button">Eu decido</button><button type="button">Decido com sócio ou família</button><button type="button">Outra pessoa decide</button></div></fieldset>
+        <fieldset class="campo" data-q="tentou" hidden><legend tabindex="-1">O que você já tentou para resolver isso na empresa?</legend><div class="opcoes"><button type="button">Investi mais em anúncio</button><button type="button">Troquei gente do time</button><button type="button">Comprei um sistema</button><button type="button" data-outra>Outra coisa</button><button type="button">Ainda não tentei nada</button></div><div class="escreve" hidden><label class="menor" for="f-tentou">Me conta em uma frase</label><input id="f-tentou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="decide" hidden><legend tabindex="-1">Quem toma as decisões na sua empresa?</legend><div class="opcoes"><button type="button">Eu decido</button><button type="button">Decido com sócio ou família</button><button type="button">Outra pessoa decide</button></div></fieldset>
         <a class="lig pula" id="f-pula" href="https://wa.me/5561991757741" target="_blank" rel="noopener">Pular e abrir o WhatsApp</a>
       </div>
       <div class="etapa" id="et-fim" hidden>
@@ -1256,7 +1256,7 @@ const poe=(campo,erro,diz)=>{erro.textContent=diz;diz?campo.setAttribute("aria-i
 const erroEmail=()=>limpo(email)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpo(email))?"Confere o e-mail, ou deixa em branco.":"";
 const confere=()=>{const f=[[nome,$("e-nome"),limpo(nome)?"":"Falta o seu nome."],[fone,$("e-fone"),telefone().erro||""],[email,$("e-email"),erroEmail()]];f.forEach(x=>poe(...x));return f.find(x=>x[2])};
 let tentou=false,contato=null,passe="",enviadas="",mandando=false,agora=0;const resp={};
-const NOMES={travou:"Onde travou",empresa:"Empresa",tentou:"O que já tentei",decide:"Quem decide"};
+const NOMES={travou:"Onde o negócio travou",empresa:"Empresa",tentou:"O que já tentei na empresa",decide:"Quem decide na empresa"};
 const texto=()=>["Oi, Marcos! Vim pelo seu site.","",`Nome: ${limpo(nome)}`,`Telefone: ${telefone().certo||limpo(fone)}`,...Object.keys(NOMES).filter(k=>resp[k]).map(k=>`${NOMES[k]}: ${resp[k]}`)].join("\n");
 const links=()=>{const h=`https://wa.me/${FICHA}?text=${encodeURIComponent(texto())}`;["f-abre","f-pula","f-direto"].forEach(i=>$(i).href=h);$("f-texto").textContent=texto();$("f-copiou").textContent=""};
 const manda=corpo=>fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),keepalive:true}).then(x=>x.json()).then(x=>{if(!x.ok)throw 0;return x});

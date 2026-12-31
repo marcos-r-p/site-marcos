@@ -4,7 +4,7 @@
 // COLMEIA_ENTRADA (endereço) e COLMEIA_API (chave, opcional) ficam só no ambiente da Vercel. Nunca escreve no log o que a pessoa preencheu.
 const { createHmac, timingSafeEqual } = require("crypto");
 const LIMITE = { nome: 80, telefone: 24, email: 120, pagina: 200, passe: 160 };
-const RESPOSTAS = { travou: ["Onde travou", 240], empresa: ["Empresa e o que vende", 140], tentou: ["O que já tentou", 240], decide: ["Quem decide", 60] };
+const RESPOSTAS = { travou: ["Onde o negócio travou", 240], empresa: ["Empresa e o que vende", 140], tentou: ["O que já tentou na empresa", 240], decide: ["Quem decide na empresa", 60] };
 const DECIDE = ["Eu decido", "Decido com sócio ou família"];
 const UUID = /^[0-9a-f-]{36}$/i, DIA = 864e5, API = "https://app.usecolmeia.com/api/v1/deals/";
 const limpo = (v, n) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "";
