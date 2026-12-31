@@ -637,7 +637,14 @@ em.f sobe-palavra{clip-path:none}
 .opcoes button{display:flex;align-items:center;width:100%;min-height:50px;padding:6px 18px;border:1px solid #e7d9c659;border-radius:var(--rs);background:none;color:var(--branco);font:400 17px/1.3 var(--t);text-align:left;cursor:pointer;transition:background .2s,color .2s}
 .opcoes button[aria-pressed=true]{background:var(--areia);border-color:var(--areia);color:var(--carvao);font-weight:500}
 .opcoes button:focus-visible{outline:2px solid var(--areia);outline-offset:3px}
-.escreve:not([hidden]){margin-top:16px}.escreve .bt{margin-top:14px;min-height:54px!important}
+.escreve:not([hidden]){margin-top:16px}.ficha .segue{margin-top:16px;min-height:54px!important}
+.dica{margin:6px 0 0;font-size:15px;line-height:1.4;color:#d5c9b8}
+.varias button{justify-content:space-between;gap:12px;padding-right:14px}
+.varias button::after{content:"";flex:none;width:22px;height:22px;border:1.500px solid #e7d9c68c;border-radius:7px;background:center/16px no-repeat}
+.varias button[aria-pressed=true]::after{border-color:var(--carvao);background-color:var(--carvao);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e7d9c6' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+.varias button[aria-disabled=true]{color:#b3a899;border-color:#e7d9c633}.varias button[aria-disabled=true]::after{border-color:#e7d9c640}
+.sub{margin:24px 0 0;max-width:none;font:500 17px/1.35 var(--t);color:var(--branco)}
+.nichos{display:flex;flex-wrap:wrap}.nichos button{width:auto;flex:1 0 auto;justify-content:center;min-height:46px;padding:4px 13px;font-size:15px}
 .ficha .pula{color:var(--areia);font-size:16px}
 #et-fim .bt{margin-top:18px}
 .plano{margin-top:22px;padding-top:20px;border-top:1px solid var(--fio)}.plano p{margin:0;font-size:16px;line-height:1.45}.plano b{white-space:nowrap;font-weight:600}
@@ -864,16 +871,17 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
         <div class="campo"><label for="f-email">Qual é o seu e-mail? <small>Opcional</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="120" aria-describedby="e-email"><p class="falta" id="e-email"></p></div>
         <div class="recado" aria-hidden="true"><label>Deixe este campo vazio<input id="f-recado" name="recado" type="text" tabindex="-1" autocomplete="off"></label></div>
         <button class="bt" id="f-quero" type="submit">Quero falar com o Marcos</button>
-        <p class="aviso" id="f-aviso">Ao tocar, eu já recebo o seu contato. Uso só para falar com você. Depois vêm quatro perguntas rápidas sobre o seu negócio.</p>
+        <p class="aviso" id="f-aviso">Ao tocar, eu já recebo o seu contato. Uso só para falar com você. Depois vêm cinco perguntas rápidas sobre o seu negócio.</p>
         <p class="falta" id="f-falhou" role="alert"></p>
         <a class="lig" id="f-direto" href="https://wa.me/5561991757741" target="_blank" rel="noopener" hidden>Falar pelo WhatsApp</a>
       </div>
       <div class="etapa" id="et-perguntas" hidden>
         <p class="recebi" id="f-recebi" role="status"></p>
         <p class="andar"><span id="f-passo"></span><button type="button" class="lig" id="f-volta">Voltar</button></p>
-        <fieldset class="campo" data-q="travou"><legend tabindex="-1">No seu negócio, onde você travou?</legend><div class="opcoes"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
-        <fieldset class="campo" data-q="empresa" hidden><legend tabindex="-1" id="l-empresa">Qual é a sua empresa e o que ela vende?</legend><div class="escreve"><input id="f-empresa" type="text" autocomplete="organization" aria-labelledby="l-empresa" enterkeyhint="next" maxlength="140"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
-        <fieldset class="campo" data-q="tentou" hidden><legend tabindex="-1">O que você já tentou para resolver isso na empresa?</legend><div class="opcoes"><button type="button">Investi mais em anúncio</button><button type="button">Troquei gente do time</button><button type="button">Comprei um sistema</button><button type="button" data-outra>Outra coisa</button><button type="button">Ainda não tentei nada</button></div><div class="escreve" hidden><label class="menor" for="f-tentou">Me conta em uma frase</label><input id="f-tentou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="precisa" data-max="2"><legend tabindex="-1">O que o seu negócio mais precisa agora?</legend><p class="dica" id="d-precisa">Marque até duas opções.</p><div class="opcoes varias" role="group" aria-describedby="d-precisa"><button type="button">Aumentar o faturamento</button><button type="button">Aumentar a rentabilidade</button><button type="button">Depender menos de mim na operação</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-precisa">Me conta em uma frase</label><input id="f-precisa" type="text" enterkeyhint="next" maxlength="200"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
+        <fieldset class="campo" data-q="travou" data-max="2" hidden><legend tabindex="-1">No seu negócio, onde você travou?</legend><p class="dica" id="d-travou">Marque até duas opções.</p><div class="opcoes varias" role="group" aria-describedby="d-travou"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="200"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
+        <fieldset class="campo" data-q="empresa" data-max="1" hidden><legend tabindex="-1" id="l-empresa">Qual é o nome da sua empresa?</legend><input id="f-empresa" type="text" autocomplete="organization" autocapitalize="words" aria-labelledby="l-empresa" enterkeyhint="done" maxlength="80"><p class="falta" id="e-empresa"></p><p class="sub" id="l-nicho">Em qual nicho ela atua?</p><div class="opcoes nichos" role="group" aria-labelledby="l-nicho"><button type="button">Veículos</button><button type="button">Loja ou e-commerce</button><button type="button">Restaurante ou bar</button><button type="button">Serviços</button><button type="button">Imóveis ou construção</button><button type="button">Tecnologia</button><button type="button">Saúde, beleza ou fitness</button><button type="button" data-outra>Outro</button></div><div class="escreve" hidden><label class="menor" for="f-nicho">Qual é o nicho?</label><input id="f-nicho" type="text" enterkeyhint="next" maxlength="60"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
+        <fieldset class="campo" data-q="tentou" data-max="9" hidden><legend tabindex="-1">O que você já tentou para resolver isso na empresa?</legend><p class="dica" id="d-tentou">Marque quantas quiser.</p><div class="opcoes varias" role="group" aria-describedby="d-tentou"><button type="button">Investi mais em anúncio</button><button type="button">Troquei gente do time</button><button type="button">Comprei um sistema</button><button type="button" data-outra>Outra coisa</button><button type="button" data-nada>Ainda não tentei nada</button></div><div class="escreve" hidden><label class="menor" for="f-tentou">Me conta em uma frase</label><input id="f-tentou" type="text" enterkeyhint="next" maxlength="200"></div><p class="falta" role="alert"></p><button type="button" class="bt segue">Continuar</button></fieldset>
         <fieldset class="campo" data-q="decide" hidden><legend tabindex="-1">Quem toma as decisões na sua empresa?</legend><div class="opcoes"><button type="button">Eu decido</button><button type="button">Decido com sócio ou família</button><button type="button">Outra pessoa decide</button></div></fieldset>
         <a class="lig pula" id="f-pula" href="https://wa.me/5561991757741" target="_blank" rel="noopener">Pular e abrir o WhatsApp</a>
       </div>
@@ -1268,19 +1276,25 @@ const erroEmail=()=>limpo(email)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpo(em
 const confere=()=>{const f=[[nome,$("e-nome"),limpo(nome)?"":"Falta o seu nome."],[fone,$("e-fone"),telefone().erro||""],[email,$("e-email"),erroEmail()]];f.forEach(x=>poe(...x));return f.find(x=>x[2])};
 let tentou=false,contato=null,passe="",enviadas="",mandando=false,agora=0;const resp={};
 // mensagem do WhatsApp em frase corrida. A Vera lê este formato: mudou aqui, muda em mensagem-do-formulario.md e na leitura dela
-const HOJE={"Chega pouco cliente":"Hoje chega pouco cliente no meu negócio.","Chega cliente e não compra":"Hoje chega cliente no meu negócio, mas não compra.","Vende e o dinheiro não sobra":"Hoje o meu negócio vende, mas o dinheiro não sobra."};
-const JA={"Investi mais em anúncio":"Já investi mais em anúncio","Troquei gente do time":"Já troquei gente do time","Comprei um sistema":"Já comprei um sistema","Ainda não tentei nada":"Ainda não tentei nada para resolver"};
-const QUEM={"Eu decido":"quem decide sou eu","Decido com sócio ou família":"eu decido com sócio ou família","Outra pessoa decide":"quem decide é outra pessoa"};
-const ponto=x=>{x=x.replace(/[\s.,;:]+$/,"");return /[!?…]$/.test(x)?x:x+"."},menor=x=>x.slice(0,1).toLowerCase()+x.slice(1),maior=x=>x.slice(0,1).toUpperCase()+x.slice(1);
-const UMA=/^(loja|padaria|consultoria|clínica|oficina|academia|farmácia|escola|agência|imobiliária|construtora|concessionária|fábrica|indústria|distribuidora|confecção|pizzaria|hamburgueria|barbearia|transportadora|lanchonete|cafeteria|revenda|papelaria|ótica|startup|empresa|franquia|rede|assessoria|corretora)(?!\p{L})/iu,UM=/^(restaurante|mercado|supermercado|salão|escritório|estúdio|hotel|bar|café|laboratório|consultório|pet ?shop|e-?commerce|comércio|ateliê|atacado|posto)(?!\p{L})/iu;
-// quem respondeu com uma frase inteira ("Vendo móveis") fica com a própria frase; o resto vira "Minha empresa é ..."
-const daEmpresa=e=>/^(eu|nós|a gente|minha|meu|nossa|nosso|sou|somos|tenho|temos|trabalho|trabalhamos|vendo|vendemos|faço|fazemos|presto|prestamos|atuo|atuamos|ofereço|oferecemos|a empresa)(?!\p{L})/iu.test(e)?ponto(maior(e)):ponto("Minha empresa é "+(/^é\s/i.test(e)?e.slice(2):/^(uma?|a|o)\s/i.test(e)?menor(e):/\p{Lu}/u.test(e.slice(1))?e:UMA.test(e)?"uma "+menor(e):UM.test(e)?"um "+menor(e):e));
+const PRECISO={"Aumentar o faturamento":"aumentar o faturamento","Aumentar a rentabilidade":"aumentar a rentabilidade","Depender menos de mim na operação":"fazer o negócio depender menos de mim na operação"};
+const [POUCO,NAOCOMPRA,NAOSOBRA]=["Chega pouco cliente","Chega cliente e não compra","Vende e o dinheiro não sobra"];
+const HOJE={[POUCO]:"Hoje chega pouco cliente no meu negócio.",[NAOCOMPRA]:"Hoje chega cliente no meu negócio, mas não compra.",[NAOSOBRA]:"Hoje o meu negócio vende, mas o dinheiro não sobra.",
+  [POUCO+"|"+NAOCOMPRA]:"Hoje chega pouco cliente no meu negócio, e quem chega não compra.",[POUCO+"|"+NAOSOBRA]:"Hoje chega pouco cliente no meu negócio, e o dinheiro das vendas não sobra.",[NAOCOMPRA+"|"+NAOSOBRA]:"Hoje chega cliente no meu negócio, mas não compra, e o dinheiro das vendas não sobra."};
+const RAMO={"Veículos":"veículos","Loja ou e-commerce":"lojas e e-commerce","Restaurante ou bar":"restaurantes e bares","Serviços":"serviços","Imóveis ou construção":"imóveis e construção","Tecnologia":"tecnologia","Saúde, beleza ou fitness":"saúde, beleza e fitness"};
+const JA={"Investi mais em anúncio":"investi mais em anúncio","Troquei gente do time":"troquei gente do time","Comprei um sistema":"comprei um sistema"};
+const QUEM={"Eu decido":"Na empresa, quem decide sou eu.","Decido com sócio ou família":"Na empresa, eu decido com sócio ou família.","Outra pessoa decide":"Na empresa, quem decide é outra pessoa."};
+const OUTRA=/^Outr[ao](?: coisa)?: /,ponto=x=>{x=x.replace(/[\s.,;:]+$/,"");return /[!?…]$/.test(x)?x:x+"."},maior=x=>x.slice(0,1).toUpperCase()+x.slice(1),junta=l=>l.length>1?l.slice(0,-1).join(", ")+" e "+l.at(-1):l[0];
+const separa=l=>[l.filter(x=>!OUTRA.test(x)),(l.find(x=>OUTRA.test(x))||"").replace(OUTRA,"")]; // [opções prontas, texto livre]
 const texto=falhou=>{const r=resp,p=["Oi, Marcos! Vim pelo seu site."],n=maior(limpo(nome).replace(/[\s.,;]+$/,""));
   p.push(`Meu nome é ${n}${Object.keys(r).length?"":" e quero falar com você"}.`);
   if(falhou)p.push(`O formulário não enviou o meu contato, então segue o meu telefone: ${telefone().certo||limpo(fone)}.`);
-  if(r.empresa)p.push(daEmpresa(r.empresa));
-  if(r.travou)p.push(HOJE[r.travou]||ponto("O meu negócio travou nisto: "+r.travou));
-  if(r.tentou){const j=JA[r.tentou];p.push(j?j+(r.decide?", e "+QUEM[r.decide]:"")+".":ponto("Para resolver, já tentei isto: "+r.tentou));if(!j&&r.decide)p.push(maior(QUEM[r.decide])+".")}
+  const firma=(r.empresa||"").replace(/^(a |minha |o nome )?(empresa )?(é|se chama)\s+(a |o )?/i,"").replace(/[\s.,;:]+$/,""),outro=OUTRA.test(r.nicho||"")&&r.nicho.replace(OUTRA,"");
+  if(firma)p.push(ponto(`Minha empresa se chama ${firma}${outro?`, e o ramo é ${outro}`:r.nicho?` e é do ramo de ${RAMO[r.nicho]}`:""}`));
+  else if(r.nicho)p.push(ponto(outro?`O ramo da minha empresa é ${outro}`:`Minha empresa é do ramo de ${RAMO[r.nicho]}`));
+  if(r.precisa){const [o,l]=separa(r.precisa),j=junta(o.map(x=>PRECISO[x]));p.push(ponto("Agora preciso "+(!o.length?"disto: "+l:j.replace("aumentar o faturamento e aumentar a","aumentar o faturamento e a")+(l?" e também disto: "+l:""))))}
+  if(r.travou){const [o,l]=separa(r.travou);if(o.length)p.push(HOJE[o.join("|")]);if(l)p.push(ponto(`${o.length?"Também travou":"O meu negócio travou"} nisto: ${l}`))}
+  if(r.tentou){const [o,l]=separa(r.tentou),f=o.filter(x=>JA[x]).map(x=>JA[x]);p.push(!f.length&&!l?"Ainda não tentei nada para resolver.":ponto(f.length?"Já "+junta(f)+(l?(f.length>1?",":"")+" e também tentei isto: "+l:""):"Para resolver, já tentei isto: "+l))}
+  if(r.decide)p.push(QUEM[r.decide]);
   return p.join(" ")};
 const links=()=>{const h=m=>`https://wa.me/${FICHA}?text=${encodeURIComponent(m)}`;["f-abre","f-pula"].forEach(i=>$(i).href=h(texto()));$("f-direto").href=h(texto(true));$("f-texto").textContent=texto();$("f-copiou").textContent=""};
 const manda=corpo=>fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),keepalive:true}).then(x=>x.json()).then(x=>{if(!x.ok)throw 0;return x});
@@ -1299,14 +1313,30 @@ const envia=()=>{tentou=true;const f=confere();if(f){f[0].focus();return}if(mand
 const completa=()=>{const chave=JSON.stringify(resp);if(!Object.keys(resp).length||chave===enviadas)return Promise.resolve();enviadas=chave;return manda({...contato,etapa:2,passe,respostas:resp}).catch(()=>{enviadas="";throw 0})};
 const acaba=()=>{links();$("f-pronto").textContent=`Pronto, ${contato.nome.split(" ")[0]}.`;const diz=$("f-fimtexto");diz.textContent="Agora é só mandar a mensagem no WhatsApp. Ela já está escrita, com as suas respostas.";$("plano").hidden=true;mostra(2,$("f-pronto"));
   completa().catch(()=>{diz.textContent="Já tenho o seu contato, mas as respostas não chegaram. Mande a mensagem no WhatsApp, que elas vão junto."})};
-const segue=(k,v)=>{resp[k]=v;agora<perguntas.length-1?pergunta(agora+1):acaba()};
-perguntas.forEach(p=>{const k=p.dataset.q,bs=[...p.querySelectorAll(".opcoes button")],e=p.querySelector(".escreve"),campo=e&&e.querySelector("input");
-  const marca=b=>bs.forEach(x=>x.setAttribute("aria-pressed",x===b));marca();
-  bs.forEach(b=>b.onclick=()=>{marca(b);if("outra" in b.dataset){e.hidden=false;campo.focus();return}if(e){e.hidden=true}segue(k,b.textContent)});
-  if(!e)return;const vai=()=>{const v=limpo(campo);poe(campo,e.querySelector(".falta"),v?"":"Conta em uma frase.");v?segue(k,v):campo.focus()};
-  e.querySelector(".segue").onclick=vai;campo.addEventListener("keydown",x=>{if(x.key==="Enter"&&!x.isComposing){x.preventDefault();vai()}});campo.addEventListener("input",()=>poe(campo,e.querySelector(".falta"),""))});
-$("f-volta").onclick=()=>agora?pergunta(agora-1):mostra(0,nome);
-$("f-pula").addEventListener("click",()=>{links();completa().catch(()=>{});setTimeout(()=>{acabou()},400)});
+const segue=()=>agora<perguntas.length-1?pergunta(agora+1):acaba();
+// cada pergunta sabe guardar o que está marcado. guarda(true) cobra o que falta; guarda() aceita pela metade, para quem pula
+const guardas=perguntas.map(p=>{const k=p.dataset.q,max=+p.dataset.max||0,bs=[...p.querySelectorAll(".opcoes button")],outra=bs.find(b=>"outra" in b.dataset),nada=bs.find(b=>"nada" in b.dataset),e=p.querySelector(".escreve"),livre=e&&e.querySelector("input"),falta=p.querySelector(".falta:not([id])"),firma=k==="empresa"&&$("f-empresa");
+  const sim=b=>b.getAttribute("aria-pressed")==="true",liga=(b,v)=>b.setAttribute("aria-pressed",v),conta=()=>bs.filter(sim).length;
+  const arruma=()=>{if(max>1)bs.forEach(b=>b.setAttribute("aria-disabled",conta()>=max&&!sim(b)));if(e)e.hidden=!sim(outra)};
+  const poeResp=(c,v)=>{v&&v.length?resp[c]=v:delete resp[c]};
+  const guarda=exige=>{const m=bs.filter(sim),l=livre&&limpo(livre),v=m.map(b=>b===outra?l&&`${b.textContent}: ${l}`:b.textContent).filter(Boolean);
+    if(exige){const semNome=firma&&!limpo(firma);if(firma)poe(firma,$("e-empresa"),semNome?"Falta o nome da empresa.":"");
+      const f=!m.length?(firma?"Escolha um nicho.":"Marque pelo menos uma opção."):m.includes(outra)&&!l?"Conta em uma frase.":"";falta.textContent=f;if(livre)m.includes(outra)&&!l?livre.setAttribute("aria-invalid","true"):livre.removeAttribute("aria-invalid");
+      if(semNome){firma.focus();return false}if(f){(m.length?livre:bs[0]).focus();return false}}
+    if(firma){poeResp("empresa",limpo(firma));poeResp("nicho",v[0])}else poeResp(k,max?v:v[0]);return true};
+  bs.forEach(b=>{liga(b,false);b.onclick=()=>{
+    if(!max){bs.forEach(x=>liga(x,x===b));guarda();segue();return}
+    if(max===1)bs.forEach(x=>liga(x,x===b));
+    else{if(!sim(b)&&b!==nada&&conta()>=max){falta.textContent="Você já marcou duas. Desmarque uma para trocar.";return}
+      liga(b,!sim(b));if(sim(b))bs.forEach(x=>(b===nada?x!==nada:x===nada)&&liga(x,false))}
+    falta.textContent="";arruma();if(b===outra&&sim(b))livre.focus()}});
+  arruma();const vai=()=>{if(guarda(true))segue()},bota=p.querySelector(".segue");if(bota)bota.onclick=vai;
+  const enter=(c,f)=>c.addEventListener("keydown",x=>{if(x.key==="Enter"&&!x.isComposing){x.preventDefault();f()}});
+  if(livre){enter(livre,vai);livre.addEventListener("input",()=>{falta.textContent="";livre.removeAttribute("aria-invalid")})}
+  if(firma){enter(firma,()=>conta()?vai():firma.blur());firma.addEventListener("input",()=>poe(firma,$("e-empresa"),""))}
+  return guarda});
+$("f-volta").onclick=()=>{guardas[agora]();agora?pergunta(agora-1):mostra(0,nome)};
+$("f-pula").addEventListener("click",()=>{guardas[agora]();links();completa().catch(()=>{});setTimeout(()=>{acabou()},400)});
 const acabou=()=>{$("f-pronto").textContent=`Já tenho o seu contato, ${contato.nome.split(" ")[0]}.`;$("f-fimtexto").textContent="A mensagem do WhatsApp está escrita, é só mandar.";$("plano").hidden=false;mostra(2,$("f-pronto"))};
 $("f-abre").addEventListener("click",()=>{links();$("plano").hidden=false});
 // o número se arruma enquanto a pessoa digita; quem começa com + ou 0 escreve como quiser

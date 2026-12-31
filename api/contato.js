@@ -4,7 +4,9 @@
 // COLMEIA_ENTRADA (endereço) e COLMEIA_API (chave, opcional) ficam só no ambiente da Vercel. Nunca escreve no log o que a pessoa preencheu.
 const { createHmac, timingSafeEqual } = require("crypto");
 const LIMITE = { nome: 80, telefone: 24, email: 120, pagina: 200, passe: 160 };
-const RESPOSTAS = { travou: ["Onde o negócio travou", 240], empresa: ["Empresa e o que vende", 140], tentou: ["O que já tentou na empresa", 240], decide: ["Quem decide na empresa", 60] };
+// nomes fixos, um por linha no card, para os dados das respostas ficarem comparáveis. Várias respostas saem separadas por "; "
+const RESPOSTAS = { precisa: ["Precisa agora", 320], travou: ["Onde o negócio travou", 320], empresa: ["Empresa", 140], nicho: ["Nicho", 80], tentou: ["O que já tentou na empresa", 360], decide: ["Quem decide na empresa", 60] };
+const ANTIGA = ["travou", "empresa", "tentou", "decide"]; // página de antes, sem nicho nem "Precisa agora", que alguém ainda pode ter aberta
 const DECIDE = ["Eu decido", "Decido com sócio ou família"];
 const UUID = /^[0-9a-f-]{36}$/i, DIA = 864e5, API = "https://app.usecolmeia.com/api/v1/deals/";
 const limpo = (v, n) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "";
@@ -15,7 +17,7 @@ const lePasse = (p, fone) => {
   const a = Buffer.from(s), b = Buffer.from(selo(id + "." + ate + fone));
   return a.length === b.length && timingSafeEqual(a, b) && parseInt(ate, 36) > Date.now() && (UUID.test(id) || id === "sem") ? id : "";
 };
-const nota = r => { const n = Object.keys(r).length; return !n ? "novo" : n === 4 && DECIDE.includes(r.decide) ? "quente" : "morno"; };
+const nota = r => { const pede = r.precisa || r.nicho ? Object.keys(RESPOSTAS) : ANTIGA; return !Object.keys(r).length ? "novo" : pede.every(k => r[k]) && DECIDE.includes(r.decide) ? "quente" : "morno"; };
 
 module.exports = async (req, res) => {
   const fim = (codigo, ok, mais) => { res.setHeader("Cache-Control", "no-store"); res.statusCode = codigo; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify({ ok, ...mais })); };
@@ -23,7 +25,7 @@ module.exports = async (req, res) => {
   // só aceita envio feito pela própria página
   let origem = ""; try { origem = new URL(req.headers.origin || "").host; } catch (e) {}
   if (!origem || origem !== (req.headers["x-forwarded-host"] || req.headers.host)) return fim(403, false);
-  if (Number(req.headers["content-length"] || 0) > 4000) return fim(413, false);
+  if (Number(req.headers["content-length"] || 0) > 6000) return fim(413, false);
   let d; try { d = req.body; if (typeof d === "string") d = JSON.parse(d); } catch (e) { return fim(400, false); }
   if (!d || typeof d !== "object" || Array.isArray(d)) return fim(400, false);
   if (d.recado) return fim(400, false); // campo escondido: gente não vê, robô preenche
@@ -35,7 +37,7 @@ module.exports = async (req, res) => {
   const r = {}; let card = "";
   // na etapa 1 as respostas só vêm de quem ainda está com a versão antiga da página aberta
   const x = d.etapa !== 2 ? d : d.respostas && typeof d.respostas === "object" ? d.respostas : {};
-  for (const k in RESPOSTAS) { const t = limpo(x[k], RESPOSTAS[k][1]); if (t) r[k] = t; }
+  for (const k in RESPOSTAS) { const l = Array.isArray(x[k]) ? x[k].slice(0, 5).map(y => limpo(y, 220)).filter(Boolean).join("; ") : x[k], t = limpo(l, RESPOSTAS[k][1]).replace(/[\s.]+$/, ""); if (t) r[k] = t; }
   if (d.etapa === 2) {
     if (!Object.keys(r).length) return fim(400, false);
     card = lePasse(v.passe, v.telefone); if (!card) return fim(403, false);
