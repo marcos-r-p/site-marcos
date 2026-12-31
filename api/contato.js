@@ -33,9 +33,10 @@ module.exports = async (req, res) => {
   if (!process.env.COLMEIA_ENTRADA) { console.error("contato: falta o destino"); return fim(503, false); }
 
   const r = {}; let card = "";
+  // na etapa 1 as respostas só vêm de quem ainda está com a versão antiga da página aberta
+  const x = d.etapa !== 2 ? d : d.respostas && typeof d.respostas === "object" ? d.respostas : {};
+  for (const k in RESPOSTAS) { const t = limpo(x[k], RESPOSTAS[k][1]); if (t) r[k] = t; }
   if (d.etapa === 2) {
-    const x = d.respostas && typeof d.respostas === "object" ? d.respostas : {};
-    for (const k in RESPOSTAS) { const t = limpo(x[k], RESPOSTAS[k][1]); if (t) r[k] = t; }
     if (!Object.keys(r).length) return fim(400, false);
     card = lePasse(v.passe, v.telefone); if (!card) return fim(403, false);
   }
