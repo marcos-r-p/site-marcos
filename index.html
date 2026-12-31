@@ -652,6 +652,36 @@ em.f sobe-palavra{clip-path:none}
 @media(max-width:819px){body:has(#ficha input:not([type=radio]):focus) #nav{visibility:hidden}} /* com o teclado aberto, o menu não cobre o campo */
 footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5c9b8}
 
+/* destaque do formulário: cartão claro, com cara de ficha */
+.ficha{--letra:var(--carvao);--fraca:#5a4a39;--linha:#17181952;border-color:transparent;background:var(--areia);color:var(--letra)}
+.ficha .abre{margin:0 0 20px;padding:0 0 18px;border-bottom:1px solid #17181929}
+.ficha .abre h3{margin:0;font:600 26px/1.15 var(--t);letter-spacing:-.015em;color:var(--letra)}
+.ficha .abre p{margin:8px 0 0;max-width:none;font-size:16px;line-height:1.45;color:var(--fraca)}
+.ficha label,.ficha legend,.ficha .recebi,.ficha .sub{color:var(--letra)}
+.ficha label small,.ficha .aviso,.ficha .dica,.ficha .andar{color:var(--fraca)}
+.ficha input:not([type=radio]){border-color:var(--linha);background:#fffaf2;color:var(--letra)}
+.ficha input:not([type=radio]):focus{outline-color:var(--terracota)}
+.ficha input::placeholder{color:#7d6d5b}
+.ficha [aria-invalid=true]{border-color:#96300f!important}
+.ficha .falta,.ficha .plano .falhou{color:#8a2b0d}
+.ficha .valida svg{stroke:#55683f}
+.ficha .opcoes button{border-color:var(--linha);background:#fffaf2;color:var(--letra)}
+.ficha .opcoes button[aria-pressed=true]{background:var(--carvao);border-color:var(--carvao);color:var(--branco)}
+.ficha .opcoes button:focus-visible{outline-color:var(--terracota)}
+.ficha .varias button::after{border-color:#17181980}
+.ficha .varias button[aria-pressed=true]::after{border-color:var(--areia);background-color:var(--areia);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171819' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+.ficha .varias button[aria-disabled=true]{background:none;color:#75675a;border-color:#17181926}.ficha .varias button[aria-disabled=true]::after{border-color:#17181933}
+.ficha .lig,.ficha button.lig,.ficha #f-direto:not([hidden]){color:var(--letra)}
+.ficha .bt{box-shadow:none}.ficha .bt.vaza{border-color:#17181999;color:var(--letra);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ficha .plano{border-top-color:#17181929}.ficha .plano .copia{background:#fffaf2;color:var(--letra)}
+/* redes, no rodapé */
+footer.pe{align-items:center;justify-content:space-between;gap:14px 24px}
+.pe .quem{display:flex;gap:24px}
+.redes{display:flex;gap:10px}
+.redes a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #e7d9c659;border-radius:99px;color:var(--branco);font:500 16px/1 var(--t);text-decoration:none;transition:background .2s,color .2s}
+.redes a:hover{background:var(--areia);color:var(--carvao)}.redes a:focus-visible{outline:2px solid var(--areia);outline-offset:3px}
+.redes svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* história */
 .historia{border-radius:0 0 var(--r) var(--r);padding-bottom:calc(var(--u)*110)}
 .data{padding:calc(var(--u)*9) calc(var(--u)*20) calc(var(--u)*10);border-radius:16px;font-weight:600;box-shadow:none}
@@ -865,6 +895,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
     <p class="chama">Me conta onde o seu negócio travou.</p>
     <form class="ficha" id="ficha" novalidate>
       <div class="etapa" id="et-contato">
+        <div class="abre"><h3>Preencha e fale comigo</h3><p>Deixe o seu contato e continue a conversa no WhatsApp.</p></div>
         <div class="campo"><label for="f-nome">Como você se chama?</label><input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="e-nome"><p class="falta" id="e-nome"></p></div>
         <div class="campo"><label for="f-fone">Qual é o seu telefone, com DDD?</label><div class="valida"><input id="f-fone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="24" placeholder="(61) 99999-9999" aria-describedby="e-fone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.600 4.500L19 7.500"/></svg></div><p class="falta" id="e-fone"></p></div>
         <div class="campo"><label for="f-email">Qual é o seu e-mail? <small>Opcional</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="120" aria-describedby="e-email"><p class="falta" id="e-email"></p></div>
@@ -891,7 +922,7 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
         <div class="plano" id="plano" hidden><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
       </div>
     </form>
-    <footer class="pe"><span>Marcos Roberto</span><span>Brasília</span><span>Instagram @_marcosrobertop</span></footer>
+    <footer class="pe"><p class="quem"><span>Marcos Roberto</span><span>Brasília</span></p><nav class="redes" aria-label="Redes sociais"><a href="https://www.instagram.com/_marcosrobertop/" target="_blank" rel="noopener me">Instagram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a><a href="https://www.linkedin.com/in/marcos-roberto-pereira-792b6111b/" target="_blank" rel="noopener me">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg></a></nav></footer>
   </div>
 </section>
 
