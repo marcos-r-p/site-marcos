@@ -2,6 +2,9 @@
   "functions": {
     "api/contato.js": {
       "maxDuration": 15
+    },
+    "api/etapa.js": {
+      "maxDuration": 30
     }
   },
   "headers": [
