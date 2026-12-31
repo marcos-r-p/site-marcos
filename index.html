@@ -617,18 +617,29 @@ em.f sobe-palavra{clip-path:none}
 .ficha input:not([type=radio]):focus{outline:2px solid var(--areia);outline-offset:1px;border-color:transparent}
 .ficha [aria-invalid=true]{border-color:#f0a184!important}
 .opcoes{display:grid;gap:8px;margin-top:12px}
-.opcoes label{position:relative;cursor:pointer}
-.opcoes input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opcoes span{display:flex;align-items:center;min-height:50px;padding:6px 18px;border:1px solid #e7d9c659;border-radius:var(--rs);font-weight:400;transition:background .2s,color .2s}
-.opcoes input:checked+span{background:var(--areia);border-color:var(--areia);color:var(--carvao);font-weight:500}
-.opcoes input:focus-visible+span{outline:2px solid var(--areia);outline-offset:3px}
-#caixa-outra{margin-top:16px}.ficha .menor{font-size:16px}
+.ficha .menor{font-size:16px}
 .ficha .falta{margin:8px 0 0;font-size:15px;color:#f6b59d}.ficha .falta:empty{display:none}
-.ficha #f-abre{width:100%;box-sizing:border-box;min-height:62px;padding:0 12px;background:var(--terracota);color:var(--branco);font-size:17px}
 .ficha #f-abre svg{width:24px;height:24px}
 .ficha .aviso{margin:14px 0 0;font-size:15px;line-height:1.45;color:#d5c9b8}.ficha .aviso:empty{display:none}
 .ficha .recado{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .plano .chegou{margin-bottom:16px;font-size:18px;font-weight:500}.plano .chegou:empty{display:none}.plano .falhou{color:#f6b59d}
+.etapa[hidden]{display:none}.ficha .campo:last-of-type{margin-bottom:20px}
+.ficha label small{margin-left:6px;font-size:14px;font-weight:400;color:#c9bca9}
+.ficha input::placeholder{color:#a79c8d;opacity:1}
+.valida{position:relative}.valida svg{position:absolute;right:16px;bottom:15px;width:24px;height:24px;fill:none;stroke:#b9c58f;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .2s}.valida.certo svg{opacity:1}.valida input{padding-right:50px!important}
+.ficha .bt{width:100%;box-sizing:border-box;min-height:62px;padding:0 12px;background:var(--terracota);color:var(--branco);font-size:17px}
+.ficha .bt.vaza{background:none}.ficha .bt[aria-disabled=true]{opacity:.7}
+#f-direto:not([hidden]){margin-top:6px;color:var(--branco)}
+.recebi{margin:0;font-size:18px;line-height:1.4;font-weight:500;color:var(--branco)}.recebi:focus,.ficha legend:focus{outline:0}
+.passo{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:10px 0 2px;font-size:15px;color:#d5c9b8}
+.ficha button.lig{padding:0;border:0;background:none;color:var(--areia);font-size:15px;text-decoration:underline;cursor:pointer}
+.ficha legend{font-size:19px}
+.opcoes button{display:flex;align-items:center;width:100%;min-height:50px;padding:6px 18px;border:1px solid #e7d9c659;border-radius:var(--rs);background:none;color:var(--branco);font:400 17px/1.3 var(--t);text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.opcoes button[aria-pressed=true]{background:var(--areia);border-color:var(--areia);color:var(--carvao);font-weight:500}
+.opcoes button:focus-visible{outline:2px solid var(--areia);outline-offset:3px}
+.escreve:not([hidden]){margin-top:16px}.escreve .bt{margin-top:14px;min-height:54px!important}
+.ficha .pula{color:var(--areia);font-size:16px}
+#et-fim .bt{margin-top:18px}
 .plano{margin-top:22px;padding-top:20px;border-top:1px solid var(--fio)}.plano p{margin:0;font-size:16px;line-height:1.45}.plano b{white-space:nowrap;font-weight:600}
 .plano .copia{margin:14px 0 16px;padding:14px 16px;border-radius:var(--rs);background:#141516;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .insta{gap:10px;margin-top:22px;color:var(--areia)}.insta svg{width:21px;height:21px;flex:none}
@@ -835,17 +846,31 @@ footer.pe{border-top-color:var(--fio);margin-top:60px;padding-top:24px;color:#d5
     <p class="rotulo">Conversa</p><h2 tabindex="-1">Bora<br><em class="f">construir?</em></h2>
     <p class="chama">Me conta onde travou pra você.</p>
     <form class="ficha" id="ficha" novalidate>
-      <div class="campo"><label for="f-nome">Como você se chama?</label><input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="e-nome"><p class="falta" id="e-nome"></p></div>
-      <div class="campo"><label for="f-fone">Qual é o seu telefone, com DDD?</label><input id="f-fone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="24" aria-describedby="e-fone"><p class="falta" id="e-fone"></p></div>
-      <div class="campo"><label for="f-empresa">Qual é a sua empresa e o que ela vende?</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" enterkeyhint="next" maxlength="140" aria-describedby="e-empresa"><p class="falta" id="e-empresa"></p></div>
-      <fieldset class="campo" aria-describedby="e-travou"><legend>Onde você travou?</legend>
-        <div class="opcoes"><label><input type="radio" name="travou" id="f-t1" value="Chega pouco cliente"><span>Chega pouco cliente</span></label><label><input type="radio" name="travou" id="f-t2" value="Chega cliente e não compra"><span>Chega cliente e não compra</span></label><label><input type="radio" name="travou" id="f-t3" value="Vende e o dinheiro não sobra"><span>Vende e o dinheiro não sobra</span></label><label><input type="radio" name="travou" id="f-t4" value=""><span>Outra coisa</span></label></div>
-        <div id="caixa-outra" hidden><label class="menor" for="f-outra">Me conta em uma frase</label><input id="f-outra" name="outra" type="text" enterkeyhint="done" maxlength="240" aria-describedby="e-travou"></div>
-        <p class="falta" id="e-travou"></p></fieldset>
-      <div class="recado" aria-hidden="true"><label>Deixe este campo vazio<input id="f-recado" name="recado" type="text" tabindex="-1" autocomplete="off"></label></div>
-      <a class="bt" id="f-abre" href="https://wa.me/5561991757741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.17.04-.31-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.800 2.800 0 0 0-.87 2.080c0 1.230.89 2.410 1.020 2.580.12.16 1.760 2.680 4.260 3.760 1.580.68 2.200.74 2.990.62.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>Enviar e abrir o WhatsApp</a>
-      <p class="aviso">Ao tocar, eu já recebo as suas respostas, e o WhatsApp abre com a mensagem pronta. Uso o seu telefone só para falar com você.</p>
-      <div class="plano" id="plano" hidden><p class="chegou" id="f-chegou" role="status"></p><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
+      <div class="etapa" id="et-contato">
+        <div class="campo"><label for="f-nome">Como você se chama?</label><input id="f-nome" name="nome" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" aria-describedby="e-nome"><p class="falta" id="e-nome"></p></div>
+        <div class="campo"><label for="f-fone">Qual é o seu telefone, com DDD?</label><div class="valida"><input id="f-fone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" maxlength="24" placeholder="(61) 99999-9999" aria-describedby="e-fone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.600 4.500L19 7.500"/></svg></div><p class="falta" id="e-fone"></p></div>
+        <div class="campo"><label for="f-email">Qual é o seu e-mail? <small>Opcional</small></label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" maxlength="120" aria-describedby="e-email"><p class="falta" id="e-email"></p></div>
+        <div class="recado" aria-hidden="true"><label>Deixe este campo vazio<input id="f-recado" name="recado" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <button class="bt" id="f-quero" type="submit">Quero falar com o Marcos</button>
+        <p class="aviso" id="f-aviso">Ao tocar, eu já recebo o seu contato. Uso só para falar com você. Depois vêm quatro perguntas rápidas.</p>
+        <p class="falta" id="f-falhou" role="alert"></p>
+        <a class="lig" id="f-direto" href="https://wa.me/5561991757741" target="_blank" rel="noopener" hidden>Falar pelo WhatsApp</a>
+      </div>
+      <div class="etapa" id="et-perguntas" hidden>
+        <p class="recebi" id="f-recebi" role="status"></p>
+        <p class="passo"><span id="f-passo"></span><button type="button" class="lig" id="f-volta">Voltar</button></p>
+        <fieldset class="campo" data-q="travou"><legend tabindex="-1">Onde você travou?</legend><div class="opcoes"><button type="button">Chega pouco cliente</button><button type="button">Chega cliente e não compra</button><button type="button">Vende e o dinheiro não sobra</button><button type="button" data-outra>Outra coisa</button></div><div class="escreve" hidden><label class="menor" for="f-travou">Me conta em uma frase</label><input id="f-travou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="empresa" hidden><legend tabindex="-1" id="l-empresa">Qual é a sua empresa e o que ela vende?</legend><div class="escreve"><input id="f-empresa" type="text" autocomplete="organization" aria-labelledby="l-empresa" enterkeyhint="next" maxlength="140"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="tentou" hidden><legend tabindex="-1">O que você já tentou para resolver?</legend><div class="opcoes"><button type="button">Investi mais em anúncio</button><button type="button">Troquei gente do time</button><button type="button">Comprei um sistema</button><button type="button" data-outra>Outra coisa</button><button type="button">Ainda não tentei nada</button></div><div class="escreve" hidden><label class="menor" for="f-tentou">Me conta em uma frase</label><input id="f-tentou" type="text" enterkeyhint="next" maxlength="240"><p class="falta"></p><button type="button" class="bt segue">Continuar</button></div></fieldset>
+        <fieldset class="campo" data-q="decide" hidden><legend tabindex="-1">Quem decide na empresa?</legend><div class="opcoes"><button type="button">Eu decido</button><button type="button">Decido com sócio ou família</button><button type="button">Outra pessoa decide</button></div></fieldset>
+        <a class="lig pula" id="f-pula" href="https://wa.me/5561991757741" target="_blank" rel="noopener">Pular e abrir o WhatsApp</a>
+      </div>
+      <div class="etapa" id="et-fim" hidden>
+        <p class="recebi" id="f-pronto" role="status" tabindex="-1"></p>
+        <p class="aviso" id="f-fimtexto"></p>
+        <a class="bt" id="f-abre" href="https://wa.me/5561991757741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-3 .78.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.25-.12-1.460-.72-1.690-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.96-.15.17-.29.19-.54.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.72-1.340.08-.17.04-.31-.02-.43l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.800 2.800 0 0 0-.87 2.080c0 1.230.89 2.410 1.020 2.580.12.16 1.760 2.680 4.260 3.760 1.580.68 2.200.74 2.990.62.48-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.29z"/></svg>Abrir o WhatsApp</a>
+        <div class="plano" id="plano" hidden><p>O WhatsApp não abriu? Copie a mensagem e mande para <b>(61) 99175-7741</b>.</p><p class="copia" id="f-texto"></p><button class="bt vaza" id="f-copia" type="button">Copiar mensagem</button><p class="aviso" id="f-copiou" role="status"></p></div>
+      </div>
     </form>
     <a class="lig insta" href="https://www.instagram.com/_marcosrobertop/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r=".6"/></svg>Me chama no Instagram</a>
     <footer class="pe"><span>Marcos Roberto</span><span>Brasília</span><span>Instagram @_marcosrobertop</span></footer>
@@ -1212,10 +1237,10 @@ $("auto").addEventListener("click",()=>{mexeuNoCarro=true;surge()},true);
 calmo.addEventListener&&calmo.addEventListener("change",()=>{if(calmo.matches)solta()});
 }
 
-// ---------- formulário da conversa: escreve a mensagem e abre o WhatsApp ----------
+// ---------- formulário da conversa: primeiro o contato, que já vira lead; depois o questionário; no fim, o WhatsApp ----------
 {
-const nome=$("f-nome"),fone=$("f-fone"),empresa=$("f-empresa"),outra=$("f-outra"),abre=$("f-abre"),opcoes=[...document.querySelectorAll("#ficha [name=travou]")];
-const limpo=e=>e.value.replace(/\s+/g," ").trim(),marcada=()=>opcoes.find(o=>o.checked),travou=()=>{const m=marcada();return m?m.value||limpo(outra):""};
+const nome=$("f-nome"),fone=$("f-fone"),email=$("f-email"),quero=$("f-quero"),telas=["et-contato","et-perguntas","et-fim"].map($),perguntas=[...document.querySelectorAll("#ficha [data-q]")];
+const limpo=e=>e.value.replace(/\s+/g," ").trim(),DDD=/^(1[1-9]|2[12478]|3[1-578]|4[1-9]|5[1345]|6[1-9]|7[134579]|8[1-9]|9[1-9])/;
 // telefone: aceita espaço, parênteses, traço, zero na frente e +55; devolve o número arrumado ou o que falta nele
 const telefone=()=>{const v=limpo(fone);let d=v.replace(/\D/g,"");if(!d)return{erro:"Falta o seu telefone, com DDD."};
   if(/^(\+|00)/.test(v)){d=d.replace(/^00/,"");if(!d.startsWith("55"))return d.length>7&&d.length<16?{certo:"+"+d}:{erro:"Confere o número, com o código do país."}}
@@ -1224,33 +1249,54 @@ const telefone=()=>{const v=limpo(fone);let d=v.replace(/\D/g,"");if(!d)return{e
   if(d.length===8||d.length===9&&d[0]==="9")return{erro:"Falta o DDD, como em (61) 99999-9999."};
   if(d.length<10||d.length===10&&d[2]==="9")return{erro:"Falta dígito no número. Escreva como (61) 99999-9999."};
   if(d.length>11)return{erro:"Tem dígito a mais. Escreva como (61) 99999-9999."};
-  if(!/^[1-9][1-9]/.test(d)||d.length===11&&d[2]!=="9")return{erro:"Confere o número. Escreva como (61) 99999-9999."};
+  if(!DDD.test(d))return{erro:`Confere o DDD. O ${d.slice(0,2)} não existe.`};
+  if(d.length===11&&d[2]!=="9"||/^(\d)\1+$/.test(d.slice(2)))return{erro:"Confere o número. Escreva como (61) 99999-9999."};
   return{certo:`(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}`}};
-const texto=()=>`Oi, Marcos! Vim pelo seu site.\n\nNome: ${limpo(nome)}\nTelefone: ${telefone().certo||limpo(fone)}\nEmpresa: ${limpo(empresa)}\n${marcada()&&!marcada().value?"Assunto":"Onde travou"}: ${travou()}`;
-const poe=(campo,erro,diz)=>{$(erro).textContent=diz;diz?campo.setAttribute("aria-invalid","true"):campo.removeAttribute("aria-invalid")};
-const confere=()=>{const m=marcada(),faltas=[[nome,"e-nome",limpo(nome)?"":"Falta o seu nome."],[fone,"e-fone",telefone().erro||""],[empresa,"e-empresa",limpo(empresa)?"":"Falta a sua empresa."],[m&&!m.value?outra:opcoes[0],"e-travou",travou()?"":m?"Conta em uma frase.":"Escolha uma opção."]];
-  faltas.forEach(f=>poe(...f));return faltas.find(f=>f[2])};
-let tentou=false;
-const atualiza=()=>{const m=marcada();$("caixa-outra").hidden=!(m&&!m.value);abre.href=`https://wa.me/${FICHA}?text=${encodeURIComponent(texto())}`;$("f-texto").textContent=texto();$("f-copiou").textContent="";if(tentou)confere()};
-$("ficha").addEventListener("input",atualiza);$("ficha").addEventListener("change",atualiza);
-fone.addEventListener("blur",()=>{const r=telefone();if(r.certo){fone.value=r.certo;atualiza()}else if(limpo(fone))poe(fone,"e-fone",r.erro)});
-fone.addEventListener("input",()=>{if(!tentou)poe(fone,"e-fone","")});
-$("ficha").addEventListener("submit",e=>e.preventDefault());
-$("ficha").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||!/^(text|tel)$/.test(e.target.type))return;e.preventDefault();e.target===nome?fone.focus():e.target===fone?empresa.focus():e.target===empresa?(marcada()||opcoes[0]).focus():abre.click()});
-abre.addEventListener("click",e=>{tentou=true;const f=confere();if(f){e.preventDefault();f[0].focus();return}$("plano").hidden=false;envia()});
-// grava o contato sem esperar resposta: o link abre o WhatsApp no mesmo toque, e o envio continua com a página em segundo plano
-let enviado="",vez=0;
-const envia=()=>{const r=telefone().certo,so=r.replace(/\D/g,""),dados={nome:limpo(nome),telefone:r[0]==="+"?"+"+so:"+55"+so,empresa:limpo(empresa),travou:travou(),pagina:location.origin+"/#conversa",recado:$("f-recado").value},chave=JSON.stringify(dados);
-  if(chave===enviado)return;enviado=chave;const n=++vez,diz=(x,mal)=>{if(n!==vez)return;$("f-chegou").textContent=x;$("f-chegou").classList.toggle("falhou",!!mal)};
-  diz("Enviando as suas respostas.");
-  fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:chave,keepalive:true}).then(x=>{if(!x.ok)throw 0;diz(`Recebi, ${dados.nome.split(" ")[0]}. As suas respostas e o seu telefone já estão comigo.`)}).catch(()=>{if(n===vez)enviado="";diz("Não consegui receber por aqui. Mande a mensagem no WhatsApp, para ela chegar em mim.",true)})};
+const poe=(campo,erro,diz)=>{erro.textContent=diz;diz?campo.setAttribute("aria-invalid","true"):campo.removeAttribute("aria-invalid")};
+const erroEmail=()=>limpo(email)&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(limpo(email))?"Confere o e-mail, ou deixa em branco.":"";
+const confere=()=>{const f=[[nome,$("e-nome"),limpo(nome)?"":"Falta o seu nome."],[fone,$("e-fone"),telefone().erro||""],[email,$("e-email"),erroEmail()]];f.forEach(x=>poe(...x));return f.find(x=>x[2])};
+let tentou=false,contato=null,passe="",enviadas="",mandando=false,agora=0;const resp={};
+const NOMES={travou:"Onde travou",empresa:"Empresa",tentou:"O que já tentei",decide:"Quem decide"};
+const texto=()=>["Oi, Marcos! Vim pelo seu site.","",`Nome: ${limpo(nome)}`,`Telefone: ${telefone().certo||limpo(fone)}`,...Object.keys(NOMES).filter(k=>resp[k]).map(k=>`${NOMES[k]}: ${resp[k]}`)].join("\n");
+const links=()=>{const h=`https://wa.me/${FICHA}?text=${encodeURIComponent(texto())}`;["f-abre","f-pula","f-direto"].forEach(i=>$(i).href=h);$("f-texto").textContent=texto();$("f-copiou").textContent=""};
+const manda=corpo=>fetch("/api/contato",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpo),keepalive:true}).then(x=>x.json()).then(x=>{if(!x.ok)throw 0;return x});
+// troca de etapa sem a página pular: se o topo do cartão ficou para fora, traz de volta
+const mostra=(i,foco)=>{telas.forEach((t,j)=>t.hidden=j!==i);foco&&foco.focus({preventScroll:true});const y=$("ficha").getBoundingClientRect().top;if(y<16||y>innerHeight*.6)scrollBy({top:y-90,behavior:calmo.matches?"auto":"smooth"})};
+const pergunta=i=>{agora=i;perguntas.forEach((p,j)=>p.hidden=j!==i);$("f-passo").textContent=`Pergunta ${i+1} de ${perguntas.length}`;$("f-volta").textContent=i?"Voltar":"Corrigir contato";links();mostra(1,perguntas[i].querySelector("legend"))};
+// etapa 1: o lead entra no toque. Só passa para as perguntas depois de gravado
+const envia=()=>{tentou=true;const f=confere();if(f){f[0].focus();return}if(mandando)return;
+  const r=telefone().certo,so=r.replace(/\D/g,""),c={nome:limpo(nome),telefone:r[0]==="+"?"+"+so:"+55"+so,email:limpo(email),pagina:location.origin+"/#conversa",recado:$("f-recado").value};
+  if(contato&&JSON.stringify(c)===JSON.stringify(contato)){pergunta(0);return}
+  mandando=true;quero.setAttribute("aria-disabled","true");quero.textContent="Enviando";$("f-falhou").textContent="";$("f-direto").hidden=true;
+  manda(c).then(x=>{contato=c;passe=x.passe||"";enviadas="";$("f-recebi").textContent=`Recebi, ${c.nome.split(" ")[0]}. Já tenho o seu contato.`;pergunta(0)})
+  .catch(()=>{links();$("f-falhou").textContent="Não consegui receber o seu contato. Tente de novo ou me chame direto.";$("f-direto").hidden=false})
+  .then(()=>{mandando=false;quero.removeAttribute("aria-disabled");quero.textContent="Quero falar com o Marcos"})};
+// etapa 2: completa o mesmo lead. Se falhar, as respostas ainda vão na mensagem do WhatsApp
+const completa=()=>{const chave=JSON.stringify(resp);if(!Object.keys(resp).length||chave===enviadas)return Promise.resolve();enviadas=chave;return manda({...contato,etapa:2,passe,respostas:resp}).catch(()=>{enviadas="";throw 0})};
+const acaba=()=>{links();$("f-pronto").textContent=`Pronto, ${contato.nome.split(" ")[0]}.`;const diz=$("f-fimtexto");diz.textContent="Agora é só mandar a mensagem no WhatsApp. Ela já está escrita, com as suas respostas.";$("plano").hidden=true;mostra(2,$("f-pronto"));
+  completa().catch(()=>{diz.textContent="Já tenho o seu contato, mas as respostas não chegaram. Mande a mensagem no WhatsApp, que elas vão junto."})};
+const segue=(k,v)=>{resp[k]=v;agora<perguntas.length-1?pergunta(agora+1):acaba()};
+perguntas.forEach(p=>{const k=p.dataset.q,bs=[...p.querySelectorAll(".opcoes button")],e=p.querySelector(".escreve"),campo=e&&e.querySelector("input");
+  const marca=b=>bs.forEach(x=>x.setAttribute("aria-pressed",x===b));marca();
+  bs.forEach(b=>b.onclick=()=>{marca(b);if("outra" in b.dataset){e.hidden=false;campo.focus();return}if(e){e.hidden=true}segue(k,b.textContent)});
+  if(!e)return;const vai=()=>{const v=limpo(campo);poe(campo,e.querySelector(".falta"),v?"":"Conta em uma frase.");v?segue(k,v):campo.focus()};
+  e.querySelector(".segue").onclick=vai;campo.addEventListener("keydown",x=>{if(x.key==="Enter"&&!x.isComposing){x.preventDefault();vai()}});campo.addEventListener("input",()=>poe(campo,e.querySelector(".falta"),""))});
+$("f-volta").onclick=()=>agora?pergunta(agora-1):mostra(0,nome);
+$("f-pula").addEventListener("click",()=>{links();completa().catch(()=>{});setTimeout(()=>{acabou()},400)});
+const acabou=()=>{$("f-pronto").textContent=`Já tenho o seu contato, ${contato.nome.split(" ")[0]}.`;$("f-fimtexto").textContent="A mensagem do WhatsApp está escrita, é só mandar.";$("plano").hidden=false;mostra(2,$("f-pronto"))};
+$("f-abre").addEventListener("click",()=>{links();$("plano").hidden=false});
+// o número se arruma enquanto a pessoa digita; quem começa com + ou 0 escreve como quiser
+fone.addEventListener("input",x=>{const v=fone.value,d=v.replace(/\D/g,"");
+  if(!/^\s*(\+|0)/.test(v)&&d.length<12&&!/^delete/.test(x.inputType||"")&&fone.selectionStart===v.length)fone.value=d.length<3?d:`(${d.slice(0,2)}) ${d.length<7?d.slice(2):d.length<11?d.slice(2,6)+"-"+d.slice(6):d.slice(2,7)+"-"+d.slice(7)}`;
+  if(!tentou)poe(fone,$("e-fone"),"");fone.parentNode.classList.toggle("certo",!!telefone().certo)});
+fone.addEventListener("blur",()=>{const r=telefone();if(r.certo)fone.value=r.certo;else if(limpo(fone))poe(fone,$("e-fone"),r.erro);fone.parentNode.classList.toggle("certo",!!r.certo)});
+email.addEventListener("blur",()=>poe(email,$("e-email"),erroEmail()));
+[nome,fone,email].forEach(c=>c.addEventListener("input",()=>{if(tentou)confere()}));
+$("ficha").addEventListener("submit",e=>{e.preventDefault();if(!telas[0].hidden)envia()});
+[nome,fone].forEach((c,i)=>c.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();[fone,email][i].focus()}}));
 $("f-copia").onclick=()=>{const diz=x=>$("f-copiou").textContent=x,naoDeu=()=>{getSelection().selectAllChildren($("f-texto"));diz("Não consegui copiar. O texto está selecionado, é só copiar.")};
   try{navigator.clipboard.writeText(texto()).then(()=>diz("Mensagem copiada."),naoDeu)}catch(e){naoDeu()}};
-// se o site for atualizado com a página aberta, o que a pessoa escreveu continua lá
-const quente=self.claude&&self.claude.hot;
-if(quente&&quente.snapshot)quente.snapshot(()=>({nome:nome.value,fone:fone.value,empresa:empresa.value,outra:outra.value,qual:opcoes.indexOf(marcada())}));
-if(quente&&quente.ready)quente.ready(d=>{if(!d)return;[[nome,d.nome],[fone,d.fone],[empresa,d.empresa],[outra,d.outra]].forEach(([c,v])=>{if(typeof v==="string"&&!c.value)c.value=v});if(opcoes[d.qual]&&!marcada())opcoes[d.qual].checked=true;atualiza()});
-atualiza();
+links();
 }
 
 // ---------- páginas ----------

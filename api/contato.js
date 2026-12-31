@@ -1,10 +1,24 @@
-// Recebe o formulário da conversa e repassa ao Colmeia. O endereço de destino fica só no ambiente da Vercel.
-// Nunca escreve no log o que a pessoa preencheu.
-const LIMITE = { nome: 80, telefone: 24, empresa: 140, travou: 240, pagina: 200 };
+// Recebe o formulário da conversa e repassa ao Colmeia, em duas etapas:
+//   1) contato: cria o lead na hora e devolve um passe para a segunda etapa
+//   2) respostas: completa o mesmo card quando há chave da API; sem ela, ou se falhar, cria outro card do mesmo contato
+// Os endereços e as chaves ficam só no ambiente da Vercel. Nunca escreve no log o que a pessoa preencheu.
+const { createHmac, timingSafeEqual } = require("crypto");
+const LIMITE = { nome: 80, telefone: 24, email: 120, pagina: 200, passe: 160 };
+const RESPOSTAS = { travou: ["Onde travou", 240], empresa: ["Empresa e o que vende", 140], tentou: ["O que já tentou", 240], decide: ["Quem decide", 60] };
+const DECIDE = ["Eu decido", "Decido com sócio ou família"];
+const UUID = /^[0-9a-f-]{36}$/i, DIA = 864e5, API = "https://app.usecolmeia.com/api/v1/deals/";
 const limpo = (v, n) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "";
+const selo = t => createHmac("sha256", process.env.COLMEIA_ENTRADA).update("etapa2:" + t).digest("base64url");
+const daPasse = (id, fone) => { const t = id + "." + (Date.now() + DIA).toString(36); return t + "." + selo(t + fone); };
+const lePasse = (p, fone) => {
+  const [id, ate, s] = String(p).split("."); if (!s) return "";
+  const a = Buffer.from(s), b = Buffer.from(selo(id + "." + ate + fone));
+  return a.length === b.length && timingSafeEqual(a, b) && parseInt(ate, 36) > Date.now() && (UUID.test(id) || id === "sem") ? id : "";
+};
+const nota = r => { const n = Object.keys(r).length; return !n ? "novo" : n === 4 && DECIDE.includes(r.decide) ? "quente" : "morno"; };
 
 module.exports = async (req, res) => {
-  const fim = (codigo, ok) => { res.setHeader("Cache-Control", "no-store"); res.statusCode = codigo; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify({ ok })); };
+  const fim = (codigo, ok, mais) => { res.setHeader("Cache-Control", "no-store"); res.statusCode = codigo; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify({ ok, ...mais })); };
   if (req.method !== "POST") { res.setHeader("Allow", "POST"); return fim(405, false); }
   // só aceita envio feito pela própria página
   let origem = ""; try { origem = new URL(req.headers.origin || "").host; } catch (e) {}
@@ -14,13 +28,37 @@ module.exports = async (req, res) => {
   if (!d || typeof d !== "object" || Array.isArray(d)) return fim(400, false);
   if (d.recado) return fim(400, false); // campo escondido: gente não vê, robô preenche
   const v = {}; for (const k in LIMITE) v[k] = limpo(d[k], LIMITE[k]);
-  if (!v.nome || !v.empresa || !v.travou || !/^\+[1-9]\d{7,14}$/.test(v.telefone)) return fim(400, false);
+  if (!v.nome || !/^\+[1-9]\d{7,14}$/.test(v.telefone)) return fim(400, false);
+  if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return fim(400, false);
   if (!process.env.COLMEIA_ENTRADA) { console.error("contato: falta o destino"); return fim(503, false); }
-  const cabecalho = { "Content-Type": "application/json" };
-  if (process.env.COLMEIA_CHAVE) cabecalho["X-Webhook-Secret"] = process.env.COLMEIA_CHAVE;
-  try {
-    const r = await fetch(process.env.COLMEIA_ENTRADA, { method: "POST", headers: cabecalho, body: JSON.stringify(v), redirect: "error", signal: AbortSignal.timeout(8000) });
-    if (!r.ok) console.error("contato: o Colmeia respondeu", r.status);
-    return fim(r.ok ? 200 : 502, r.ok);
-  } catch (e) { console.error("contato: o Colmeia não respondeu", e && e.name); return fim(502, false); }
+
+  const r = {}; let card = "";
+  if (d.etapa === 2) {
+    const x = d.respostas && typeof d.respostas === "object" ? d.respostas : {};
+    for (const k in RESPOSTAS) { const t = limpo(x[k], RESPOSTAS[k][1]); if (t) r[k] = t; }
+    if (!Object.keys(r).length) return fim(400, false);
+    card = lePasse(v.passe, v.telefone); if (!card) return fim(403, false);
+  }
+  const n = nota(r), titulo = `Site: ${v.nome} (${n})`;
+  const resumo = [`Nota: ${n}.`, ...Object.keys(r).map(k => `${RESPOSTAS[k][0]}: ${r[k]}.`)].join("\n");
+
+  const pede = async (url, metodo, cabecalho, corpo) => {
+    try {
+      const q = await fetch(url, { method: metodo, headers: { "Content-Type": "application/json", ...cabecalho }, body: JSON.stringify(corpo), redirect: "error", signal: AbortSignal.timeout(7000) });
+      const j = await q.json().catch(() => null);
+      if (q.ok && j && j.success === true) return j; // o Colmeia pode responder 200 sem ter gravado
+      console.error("contato: o Colmeia não gravou", metodo, q.status);
+    } catch (e) { console.error("contato: o Colmeia não respondeu", metodo, e && e.name); }
+    return null;
+  };
+  if (UUID.test(card) && process.env.COLMEIA_API) {
+    const j = await pede(API + card, "PUT", { Authorization: "Bearer " + process.env.COLMEIA_API }, { title: titulo, description: resumo, priority: n === "quente" ? "alta" : "media" });
+    if (j) return fim(200, true);
+  }
+  const corpo = { nome: v.nome, telefone: v.telefone, titulo, resumo, pagina: v.pagina };
+  if (v.email) corpo.email = v.email;
+  if (r.empresa) corpo.empresa = r.empresa;
+  const j = await pede(process.env.COLMEIA_ENTRADA, "POST", process.env.COLMEIA_CHAVE ? { "X-Webhook-Secret": process.env.COLMEIA_CHAVE } : {}, corpo);
+  if (!j) return fim(502, false);
+  return fim(200, true, card ? {} : { passe: daPasse(UUID.test(j.entity_id) ? j.entity_id : "sem", v.telefone) });
 };
